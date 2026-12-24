@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pahrefly Fattah Affandi</title>
+<meta name="claude:search" content="Personal portfolio and CV website of an IT product owner and software developer in Indonesia. A paper plane flies a 3D papercraft map of Java and Bali as you scroll through each job, followed by animated project scenes, a skills chart by employer, a full CV and contact details. Cobalt, white and red cut-paper look. Also: resume site, interactive career map, landing page.">
+<meta name="description" content="Pahrefly Fattah Affandi, IT Product Owner and Software Developer in Semarang, Indonesia. Portfolio and CV.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3fdc'/%3E%3Cpath d='M5 15 27 6 19 26 14 18z' fill='%23fff'/%3E%3Cpath d='M14 18 27 6 13 24z' fill='%23ff8d78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <nav aria-label="Sections">
+    <a href="#top" class="me">Pahrefly</a>
+    <a href="#journey">Journey</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+    <span class="fly" aria-hidden="true"><svg viewBox="0 0 24 16"><path d="M1 3 23 8 5 14 7 9z"/></svg></span>
+  </nav>
+</header>
+
+<main>
+<section class="flight" id="top" aria-label="Introduction and career journey">
+  <div class="air"><div class="stage">
+    <div id="flat" hidden></div>
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div id="tags" aria-hidden="true"></div>
+    <ol id="log" aria-label="Jump to a stop"></ol>
+  </div></div>
+
+  <div class="hero">
+    <h1 aria-label="Pahrefly Fattah Affandi"><span>Pahrefly</span> <span>Fattah</span> <span>Affandi</span></h1>
+    <div class="intro">
+      <p class="role">IT Product Owner &amp; Software Developer in Semarang, Indonesia</p>
+      <p>Associate Product Owner at Indodana, working on digital products and <span class="nb">e-commerce</span> checkout.</p>
+      <p class="go"><a class="btn" href="#contact">Contact me</a><a class="btn line" href="#cv">Read the CV</a></p>
+    </div>
+    <p class="hint">Scroll to fly the route<span class="fine">, or steer the plane with your cursor</span></p>
+  </div>
+
+  <ol class="stops" id="journey">
+    <li id="salatiga"><article>
+      <p class="when">Salatiga, 2017 to 2021</p>
+      <h2>Informatics degree, and a term of teaching</h2>
+      <p class="org">Satya Wacana Christian University</p>
+      <p>I finished with a GPA of 3.57 out of 4.00. In late 2019 I taught the computer networking course as assistant lecturer: lectures, hands-on labs and student evaluation.</p>
+    </article></li>
+    <li id="kotak"><article>
+      <p class="when">Jakarta, September to December 2020</p>
+      <h2>Web Developer, internship</h2>
+      <p class="org">PT Compro Kotak Inovasi</p>
+      <p>I built the company's billing application in Laravel, from database queries to the screens people used.</p>
+    </article></li>
+    <li id="globalxtreme"><article>
+      <p class="when">Bali, January 2021 to January 2022</p>
+      <h2>Front End Developer</h2>
+      <p class="org">GlobalXtreme</p>
+      <p>An HR noticeboard, a Wi-Fi marketing app, an Arduino temperature sensor and work on the internal CRM. I also deployed sites to Linux servers running Apache and Nginx.</p>
+    </article></li>
+    <li id="indoesports"><article>
+      <p class="when">Jakarta, January to April 2022</p>
+      <h2>Frontend Developer &amp; SEO</h2>
+      <p class="org">INDOESPORTS</p>
+      <p>Eight company profile websites in React and WordPress, tuned for speed and search ranking.</p>
+    </article></li>
+    <li id="edi"><article>
+      <p class="when">Jakarta, April 2022 to October 2023</p>
+      <h2>Frontend Developer</h2>
+      <p class="org">PT Electronic Data Interchange Indonesia</p>
+      <p>Two large builds: an e-learning platform for a private school in Bandung, and a real-time ship tracker in Next.js.</p>
+    </article></li>
+    <li id="acc"><article>
+      <p class="when">Yogyakarta, October 2023 to December 2024</p>
+      <h2>IT Product Development Analyst</h2>
+      <p class="org">Astra Credit Companies (ACC)</p>
+      <p>My move into product. I was product owner of an AI chatbot and its omnichannel setup, and still worked in Next.js, Python and Java Spring Boot.</p>
+    </article></li>
+    <li id="indodana"><article class="now">
+      <p class="when">Jakarta, January 2025 to present</p>
+      <h2>Associate Product Owner</h2>
+      <p class="org">Indodana</p>
+      <p>I write the PRDs for digital products and <span class="nb">e-commerce</span> checkout, lead host-to-host integrations with banking partners, and watch the payment funnel for friction.</p>
+    </article></li>
+    <li id="route"><article>
+      <h2>Developer first, product owner since October 2023</h2>
+      <p>The order matters in my work. I can write the requirement, discuss the architecture with engineers, and read the system logs when something breaks.</p>
+      <p class="go"><a class="btn" href="#projects">See the projects</a><a class="btn line" href="#cv">Read the CV</a></p>
+    </article></li>
+  </ol>
+</section>
+
+<section id="projects" class="band">
+  <svg class="tide" viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path class="t1" d="M0 60Q100 10 200 60T400 60 600 60 800 60 1000 60 1200 60 1400 60 1600 60 1800 60 2000 60 2200 60 2400 60V120H0z"/><path class="t2" d="M0 78Q75 38 150 78T300 78 450 78 600 78 750 78 900 78 1050 78 1200 78 1350 78 1500 78 1650 78 1800 78 1950 78 2100 78 2250 78 2400 78V120H0z"/><path class="t3" d="M0 98Q100 66 200 98T400 98 600 98 800 98 1000 98 1200 98 1400 98 1600 98 1800 98 2000 98 2200 98 2400 98V121H0z"/></svg>
+  <div class="head"><h2>Projects</h2><p>Six things I built or owned, redrawn in paper. These are illustrations, not product screenshots.</p></div>
+
+  <div class="works">
+    <article class="w7"><figure class="sea" data-live>
+      <svg viewBox="0 0 700 380" role="img" aria-label="Paper scene: an order travels from a phone checkout through Indodana to a bank and back">
+        <path class="wire" id="w1" d="M205 170C260 110 290 110 325 160"/><path class="wire" id="w2" d="M425 160C465 110 490 110 525 160"/>
+        <path class="wire" id="w3" d="M525 230C490 285 465 285 425 230"/><path class="wire" id="w4" d="M325 230C290 285 260 285 205 230"/>
+        <g class="phone"><rect x="83" y="58" width="140" height="272" rx="20" fill="#0b1f86"/><rect x="75" y="48" width="140" height="272" rx="20" fill="#fff"/><rect x="87" y="62" width="116" height="244" rx="11" fill="#e4ebff"/>
+          <rect x="99" y="76" width="92" height="56" rx="7" fill="#ffd2c6"/><path d="M128 116l8-26h18l8 26z" fill="#e02d14"/><path d="M137 92c0-12 16-12 16 0" fill="none" stroke="#a31b08" stroke-width="3"/>
+          <rect x="99" y="146" width="76" height="8" rx="4" fill="#0e1547"/><rect x="99" y="162" width="50" height="8" rx="4" fill="#8fa3e6"/>
+          <text x="99" y="206" class="tx" font-size="14" fill="#0e1547">Total</text><rect x="150" y="196" width="42" height="10" rx="5" fill="#0e1547"/>
+          <g class="pay"><rect x="99" y="252" width="92" height="38" rx="10" fill="#e02d14"/><text x="145" y="277" text-anchor="middle" class="tx" font-size="16" fill="#fff">Pay</text></g>
+          <g class="paid"><rect x="99" y="252" width="92" height="38" rx="10" fill="#1c3fdc"/><path d="M133 271l9 9 17-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g><rect x="333" y="138" width="104" height="124" rx="6" fill="#0b1f86"/><path d="M325 130h104v124H325z" fill="#fff"/><path d="M325 130h104l-52 46z" fill="#dfe7ff"/><path d="M325 254l52-52 52 52z" fill="#eef2ff"/><text x="377" y="290" text-anchor="middle" class="tx" font-size="17" fill="#fff">Indodana</text></g>
+        <g><path d="M533 152l62-46 62 46v112H533z" fill="#0b1f86"/><path d="M525 144l62-46 62 46z" fill="#e02d14"/><path d="M533 144h108v16H533z" fill="#fff"/><path d="M541 160h16v72h-16zM569 160h16v72h-16zM597 160h16v72h-16zM621 160h14v72h-14z" fill="#fff"/><path d="M525 232h124v18H525z" fill="#dfe7ff"/><text x="587" y="290" text-anchor="middle" class="tx" font-size="17" fill="#fff">Bank partner</text></g>
+        <g class="note"><g id="pk"><path d="M-15-10h30v20h-30z" fill="#fff"/><path d="M-15-10 0 3 15-10z" fill="#ff8d78"/></g></g>
+      </svg></figure>
+      <h3>Checkout and host-to-host integrations</h3>
+      <p class="meta">Indodana, product owner, 2025 to present</p>
+      <p>PRDs and technical specs for digital products and the e-commerce payment funnel, plus direct system links with major banks and third-party vendors.</p>
+    </article>
+
+    <article class="w5"><figure class="red" data-live>
+      <svg viewBox="0 0 500 380" role="img" aria-label="Paper scene: chat bubbles between a customer and a chatbot">
+        <g class="b b1"><path d="M150 48h298v62H436l-2 20-20-20H150z" fill="#8f1606" transform="translate(7 8)"/><path d="M150 48h298v62H436l-2 20-20-20H150z" fill="#fff"/><text x="299" y="86" text-anchor="middle" class="tx" font-size="18" fill="#0e1547">Kapan angsuran jatuh tempo?</text></g>
+        <g class="b b2"><path d="M112 146h252v62H142l-20 20-2-20h-8z" fill="#8f1606" transform="translate(7 8)"/><path d="M112 146h252v62H142l-20 20-2-20h-8z" fill="#1c3fdc"/><text x="130" y="184" class="tx" font-size="18" fill="#fff">Boleh nomor kontraknya?</text></g>
+        <g class="b b3"><path d="M282 244h166v62H436l-2 20-20-20H282z" fill="#8f1606" transform="translate(7 8)"/><path d="M282 244h166v62H436l-2 20-20-20H282z" fill="#fff"/><g fill="#0e1547"><circle class="dot" cx="338" cy="275" r="6"/><circle class="dot" cx="362" cy="275" r="6"/><circle class="dot" cx="386" cy="275" r="6"/></g></g>
+        <g class="bot"><path d="M40 240h84v72H40z" fill="#8f1606" transform="translate(7 8)"/><path d="M78 218h8v24h-8z" fill="#fff"/><circle class="lamp" cx="82" cy="214" r="9" fill="#ffd2c6"/><path d="M40 240h84v72H40z" fill="#fff"/><path d="M50 252h64v34H50z" fill="#0e1547"/><g class="eye" fill="#9db8ff"><circle cx="69" cy="269" r="7"/><circle cx="95" cy="269" r="7"/></g><path d="M66 296h32v5H66z" fill="#e02d14"/></g>
+      </svg></figure>
+      <h3>AI chatbot and omnichannel</h3>
+      <p class="meta">Astra Credit Companies, product owner, 2023 to 2024</p>
+      <p>Requirements, research and delivery timeline for a customer chatbot, with hands-on R&amp;D in Next.js, Python and Java Spring Boot.</p>
+    </article>
+
+    <article class="w5"><figure class="sky" data-live id="ships">
+      <svg viewBox="0 0 500 380" role="img" aria-label="Paper map of the Java Sea with three ships moving and their positions"></svg>
+      </figure>
+      <h3>Real-time ship tracker</h3>
+      <p class="meta">PT EDI Indonesia, frontend developer, 2022 to 2023</p>
+      <p>A live tracking application in Next.js for the logistics sector. The ships above are simulated on a real coastline.</p>
+    </article>
+
+    <article class="w7"><figure class="blush" data-live id="temp">
+      <svg viewBox="0 0 700 380" role="img" aria-label="Paper scene: a microcontroller board with a temperature sensor and a moving line chart">
+        <g><path d="M44 196h196v134H44z" fill="#0e1547" opacity=".25"/><path d="M36 186h196v134H36z" fill="#1c3fdc"/><path d="M22 206h40v34H22z" fill="#dfe7ff"/><path d="M24 280h34v26H24z" fill="#0e1547"/><path d="M118 234h84v26h-84z" fill="#0e1547"/><g fill="#0e1547"><path d="M92 192h130v11H92zM112 303h110v11H112z"/></g><g fill="#9db8ff"><circle cx="100" cy="197" r="2.5"/><circle cx="114" cy="197" r="2.5"/><circle cx="128" cy="197" r="2.5"/><circle cx="142" cy="197" r="2.5"/><circle cx="156" cy="197" r="2.5"/><circle cx="170" cy="197" r="2.5"/><circle cx="184" cy="197" r="2.5"/><circle cx="198" cy="197" r="2.5"/></g><circle class="lamp" cx="86" cy="222" r="5" fill="#ff8d78"/>
+          <path d="M142 192C142 140 112 150 112 118M156 192C156 150 126 156 126 118M170 192C170 160 140 160 140 118" fill="none" stroke="#e02d14" stroke-width="4"/><path d="M94 60h64v58H94z" fill="#0e1547" opacity=".25" transform="translate(6 7)"/><path d="M94 60h64v58H94z" fill="#fff"/><g fill="#9db8ff"><path d="M103 69h12v12h-12zM120 69h12v12h-12zM137 69h12v12h-12zM103 86h12v12h-12zM120 86h12v12h-12zM137 86h12v12h-12z"/></g></g>
+        <path d="M284 60h380v268H284z" fill="#0e1547" opacity=".18" transform="translate(8 10)"/><path d="M284 60h380v268H284z" fill="#fff"/>
+        <g stroke="#d9e1ff" stroke-width="1.5"><path d="M304 180h340M304 220h340M304 260h340M304 300h340"/></g>
+        <text x="304" y="118" id="deg" class="tx" font-size="50" fill="#0e1547">27.0 °C</text>
+        <path id="area" fill="#ffd2c6"/><path id="line" fill="none" stroke="#e02d14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle id="tip" r="8" fill="#e02d14"/>
+      </svg></figure>
+      <h3>Arduino temperature sensor</h3>
+      <p class="meta">GlobalXtreme, front end developer, 2021</p>
+      <p>An IoT build with the device code written in C. The reading above is simulated: hold your cursor or finger on it to warm the sensor.</p>
+    </article>
+
+    <article class="w6"><figure class="deep" data-live>
+      <svg viewBox="0 0 600 380" role="img" aria-label="Paper scene: an open book with a turning page and lessons being ticked off">
+        <g transform="translate(36 84)"><path d="M0 14 126 0v206L0 220z" fill="#060c33" transform="translate(8 12)"/><path d="M252 14 126 0v206l126 14z" fill="#060c33" transform="translate(8 12)"/><path d="M0 14 126 0v206L0 220z" fill="#fff"/><path d="M252 14 126 0v206l126 14z" fill="#dfe7ff"/><g fill="#9db8ff"><path d="M22 50l78-8v10l-78 8zM22 76l78-8v10l-78 8zM22 102l52-6v10l-52 6z"/></g><path d="M22 136l78-8v52l-78 8z" fill="#e02d14"/><path d="M52 143l24 12-24 17z" fill="#fff"/><g fill="#8fa3e6"><path d="M152 42l78 8v10l-78-8zM152 68l78 8v10l-78-8zM152 94l78 8v10l-78-8zM152 120l50 6v10l-50-6z"/></g><g class="leaf"><path d="M126 0 252 14v206L126 206z" fill="#fff"/><path d="M152 42l78 8v10l-78-8zM152 68l78 8v10l-78-8zM152 94l78 8v10l-78-8z" fill="#ffd2c6"/></g></g>
+        <g transform="translate(336 76)"><path d="M0 0h228v232H0z" fill="#060c33" transform="translate(8 12)"/><path d="M0 0h228v232H0z" fill="#fff"/>
+          <g fill="#dfe7ff"><path d="M22 26h30v30H22zM22 74h30v30H22zM22 122h30v30H22z"/></g><g fill="#0e1547"><path d="M68 36h134v10H68zM68 84h104v10H68zM68 132h122v10H68z"/></g>
+          <g fill="none" stroke="#1c3fdc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="ck c1" d="M28 41l8 8 13-15"/><path class="ck c2" d="M28 89l8 8 13-15"/><path class="ck c3" d="M28 137l8 8 13-15"/></g>
+          <path d="M22 184h184v20H22z" fill="#ffd2c6"/><path class="fill" d="M22 184h184v20H22z" fill="#e02d14"/></g>
+      </svg></figure>
+      <h3>E-learning and LMS</h3>
+      <p class="meta">PT EDI Indonesia, frontend developer, 2022 to 2023</p>
+      <p>A learning management system in React for a private school in Bandung. I gathered the requirements and turned them into features.</p>
+    </article>
+
+    <article class="w6"><figure class="sea" data-live>
+      <svg viewBox="0 0 600 380" role="img" aria-label="Paper scene: a Wi-Fi router sends a signal while a sign-up form fills in">
+        <g transform="translate(170 246)"><g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"><path class="arc a1" d="M-34-46a48 48 0 0 1 68 0"/><path class="arc a2" d="M-64-78a92 92 0 0 1 128 0"/><path class="arc a3" d="M-94-110a136 136 0 0 1 188 0"/></g><circle cy="-14" r="13" fill="#ff8d78"/><path d="M-90 20H90v52H-90z" fill="#0b1f86" transform="translate(8 9)"/><path d="M-78 20v-46h8v46zM70 20v-46h8v46z" fill="#dfe7ff"/><path d="M-90 20H90v52H-90z" fill="#fff"/><g fill="#1c3fdc"><circle class="led" cx="-62" cy="46" r="6"/><circle class="led" cx="-40" cy="46" r="6"/><circle class="led" cx="-18" cy="46" r="6"/></g></g>
+        <g transform="translate(350 60)"><path d="M0 0h196v262H0z" fill="#0b1f86" transform="translate(8 10)"/><path d="M0 0h196v262H0z" fill="#fff"/><text x="22" y="44" class="tx" font-size="20" fill="#0e1547">Free Wi-Fi</text>
+          <g fill="#e4ebff"><path d="M22 64h152v40H22zM22 116h152v40H22z"/></g><path class="type y1" d="M36 79h96v10H36z" fill="#0e1547"/><path class="type y2" d="M36 131h122v10H36z" fill="#0e1547"/>
+          <g class="join"><path d="M22 184h152v48H22z" fill="#e02d14"/><text x="98" y="215" text-anchor="middle" class="tx" font-size="18" fill="#fff">Connect</text></g></g>
+      </svg></figure>
+      <h3>Wi-Fi marketing app</h3>
+      <p class="meta">GlobalXtreme, front end developer, 2021</p>
+      <p>Guests sign in to a venue's Wi-Fi and the business collects the contact as a lead.</p>
+    </article>
+  </div>
+
+  <h3 class="also">Also built</h3>
+  <ul class="more">
+    <li><b>Eight company profile sites</b><span>INDOESPORTS, React and WordPress</span></li>
+    <li><b>HR noticeboard</b><span>GlobalXtreme, employee announcements</span></li>
+    <li><b>Internal CRM improvements</b><span>GlobalXtreme</span></li>
+    <li><b>Company billing system</b><span>PT Compro Kotak Inovasi, Laravel</span></li>
+  </ul>
+</section>
+
+<section id="skills" class="band">
+  <div class="head"><h2>Skills, by where I used them</h2><p>Each bar shows the jobs where the skill was part of the work. White is building, red is product.</p></div>
+  <div id="grid"></div>
+  <p class="extra">Also in my toolkit: JavaScript, Node.js, data analysis, machine learning, Scrum. Languages: Indonesian (native) and English (proficient).</p>
+</section>
+
+<section id="cv" class="band">
+  <div class="head"><h2>Curriculum vitae</h2><p class="go"><button class="btn" id="copycv" type="button">Copy CV as text</button><button class="btn line" id="printcv" type="button" hidden>Save as PDF</button></p></div>
+  <div class="sheet" id="sheet">
+    <header>
+      <h3>Pahrefly Fattah Affandi</h3>
+      <p>IT Product Owner &amp; Software Developer</p>
+      <p>Semarang, Indonesia. <a href="mailto:reflyfa@gmail.com">reflyfa@gmail.com</a></p>
+    </header>
+    <p class="sum">Product owner with a software development background. I build software, analyse data and improve processes, and I manage products from requirement to release. I work closely with business and engineering teams on digital transformation.</p>
+    <div class="jobs">
+      <h4>Experience</h4>
+      <article><h5>Associate Product Owner, Indodana</h5><p class="meta">January 2025 to present, Jakarta</p>
+        <p>I drive digital products and e-commerce checkout at a fintech platform, as the main link between business goals and technical execution.</p>
+        <ul><li><b>Requirements.</b> Gather complex business needs and turn them into PRDs and technical specifications for digital products and the e-commerce payment funnel.</li>
+        <li><b>Integrations.</b> Lead host-to-host (H2H) integrations with major banking partners and manage technical work with third-party vendors.</li>
+        <li><b>Funnel.</b> Monitor transaction health and conversion, find friction points, and ship data-driven improvements.</li>
+        <li><b>Delivery.</b> Manage timelines and sprint priorities for high-impact features.</li>
+        <li><b>Quality.</b> Oversee end-to-end testing, watch system logs for bugs, and drive fast resolution to keep availability high.</li>
+        <li><b>R&amp;D.</b> Take a hands-on part in technical research so the infrastructure for digital transactions stays scalable and secure.</li></ul></article>
+      <article><h5>IT Product Development Analyst, Astra Credit Companies (ACC)</h5><p class="meta">October 2023 to December 2024, Yogyakarta</p>
+        <p>Product owner for a chatbot product using AI and omnichannel solutions, working with business and technical teams.</p>
+        <ul><li>Gathered user requirements and translated them into system specifications.</li><li>Ran research and development to address business needs.</li><li>Managed project timelines so requirements shipped on time.</li><li>Assisted system testing and kept logs for bug tracking and resolution.</li><li>Supported R&amp;D with ArgoCD, SonarQube and Jenkins, and contributed in Next.js, Python and Java Spring Boot.</li></ul></article>
+      <article><h5>Frontend Developer, PT Electronic Data Interchange Indonesia</h5><p class="meta">April 2022 to October 2023, Jakarta</p>
+        <ul><li><b>E-learning and LMS.</b> Learning management system for a private school in Bandung, from requirements to delivery, in React.</li><li><b>Real-time ship tracker.</b> Ship tracking application in Next.js.</li><li>Designed responsive interfaces and kept both applications to high performance standards.</li></ul></article>
+      <article><h5>Frontend Developer &amp; Search Engine Optimization, INDOESPORTS</h5><p class="meta">January to April 2022, Jakarta</p>
+        <ul><li>Created 8 company profile websites with React and WordPress.</li><li>Improved site performance and applied SEO best practice to raise search rankings.</li></ul></article>
+      <article><h5>Front End Developer, GlobalXtreme</h5><p class="meta">January 2021 to January 2022, Bali</p>
+        <ul><li>Developed a noticeboard application for HR announcements.</li><li>Built a Wi-Fi marketing web app that collects customer leads.</li><li>Created a temperature sensor system with Arduino, in C.</li><li>Helped improve the internal CRM.</li><li>Tested, documented and deployed on Linux with Apache and Nginx. Stack: React, Next.js, Laravel.</li></ul></article>
+      <article><h5>Web Developer (internship), PT Compro Kotak Inovasi</h5><p class="meta">September to December 2020, Jakarta</p>
+        <ul><li>Designed, built and maintained the company's billing application in Laravel, backend and frontend.</li><li>Optimized database interactions.</li></ul></article>
+      <article><h5>Assistant Lecturer, Satya Wacana Christian University</h5><p class="meta">September to December 2019, Salatiga</p>
+        <ul><li>Taught computer networking: lectures, hands-on labs, architecture, protocols and troubleshooting.</li><li>Prepared course materials and evaluated students with the lead lecturer.</li></ul></article>
+    </div>
+    <aside>
+      <h4>Education</h4>
+      <h5>Bachelor's degree in Informatics Engineering</h5>
+      <p>Satya Wacana Christian University, Salatiga</p><p class="meta">August 2017 to July 2021</p><p>GPA 3.57 / 4.00</p>
+      <h4>Certificates</h4>
+      <h5>REST API (Intermediate)</h5><p class="meta">HackerRank, July 2023<br>ID 248F4F291174</p>
+      <h5>JavaScript (Intermediate)</h5><p class="meta">HackerRank, July 2023<br>ID 847C64514141</p>
+      <h5>JavaScript (Basic)</h5><p class="meta">HackerRank, July 2023<br>ID OBE7BD320787</p>
+      <h5>Problem Solving (Intermediate)</h5><p class="meta">HackerRank, June 2023<br>ID F05B7C5BAAFD</p>
+      <h5>Oracle Database 12c: SQL Fundamentals</h5><p class="meta">Oracle, March 2018</p>
+      <h4>Skills</h4>
+      <p>JavaScript, React, Next.js, Node.js, PHP, Python, C for IoT, web development, SEO, data analysis, machine learning, Scrum</p>
+      <h4>Languages</h4>
+      <p>Indonesian, native<br>English, proficient</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="band">
+  <svg class="loop" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path id="lp" d="M-60 400C240 420 420 330 560 220S820 40 900 130 760 300 700 190 940 20 1290 40"/><g id="dart"><path d="M70 0-50-44-26-6z" fill="#fff"/><path d="M70 0-26-6-22 34z" fill="#8f1606"/><path d="M70 0-26 6-50 44z" fill="#ffd2c6"/></g></svg>
+  <h2>Contact</h2>
+  <p class="mail"><a href="mailto:reflyfa@gmail.com">reflyfa@gmail.com</a></p>
+  <p class="go"><button class="btn" id="copymail" type="button">Copy email address</button></p>
+  <div class="foot"><p>Semarang, Indonesia</p><p>LinkedIn: Pahrefly Fattah Affandi</p><p>The map runs from Java to Sumbawa: coastlines from Natural Earth, mountain heights approximate. Set in Plus Jakarta Sans.</p></div>
+</footer>
+
+<script src="map-data.js"></script>
+<script src="ui.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
