@@ -154,7 +154,7 @@ aside h4:not(:first-child){margin-top:32px}aside h5:not(h4+h5){margin-top:14px}
 #lp{fill:none;stroke:#ffffff8c;stroke-width:3;stroke-dasharray:3 13;stroke-linecap:round}
 .mail{font-size:clamp(30px,8.4vw,118px);font-weight:800;letter-spacing:-.05em;line-height:1.1;margin:18px auto 26px!important}
 .mail a{text-decoration-thickness:.05em;text-underline-offset:.12em;text-decoration-color:#ffffff80;transition:text-decoration-color .2s}.mail a:hover{text-decoration-color:#fff}
-#contact :focus-visible{outline-color:#fff}
+#contact :focus-visible{outline-color:#fff}#contact .btn.line{background:var(--redbg)}
 .foot{display:grid;grid-template-columns:auto auto minmax(0,42ch);justify-content:space-between;gap:10px 40px;margin-top:clamp(64px,10vw,140px)!important;padding-top:20px;border-top:2px solid #ffffff66;font-size:15px}
 @media(max-width:860px){.foot{grid-template-columns:1fr}}
 
