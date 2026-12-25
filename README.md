@@ -12,6 +12,7 @@ One online checkout, drawn twice: the business view on the left, the technical v
 | `scene.js` | The 3D town: buildings, phone screen, and the steps of the checkout |
 | `map-data.js` | Coastline shapes for the ship map |
 | `vendor/three.min.js` | three.js r160 |
+| `second-portfolio/` | The first version of the site, a 3D papercraft map of Java and Bali: https://re1fly.github.io/second-portfolio/ |
 
 To run it locally, serve the folder and open http://localhost:8000:
 
