@@ -1,83 +1,42 @@
-/* Page behaviour that needs no 3D: navigation, project scenes, skills chart, copy buttons. */
+/* Navigation, the draggable lines, the ship map, copy and print. No 3D in here. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS='http://www.w3.org/2000/svg';
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-/* Headline: one span per letter, so the scene can blow them about */
-$$('h1>span').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<i aria-hidden="true">${c}</i>`).join('')});
-if(!calm)$$('h1 i').forEach((l,i)=>l.animate([{transform:'rotateX(-95deg) translateY(12%)'},{transform:'rotateX(16deg)',offset:.62},{transform:'none'}],{duration:900,delay:120+i*38,easing:'cubic-bezier(.25,.9,.35,1)',fill:'backwards'}));
+/* Navigation */
+const links=$$('.nav a'),spots=links.map(a=>$(a.getAttribute('href')));let queued=false;
+const mark=()=>{queued=false;let on=0;spots.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=i});if(scrollY>=document.documentElement.scrollHeight-innerHeight-4)on=links.length-1;links.forEach((a,i)=>a.classList.toggle('on',i===on))};
+const later=()=>{if(!queued){queued=true;requestAnimationFrame(mark)}};addEventListener('scroll',later,{passive:true});addEventListener('resize',later);mark();
 
-/* Navigation: progress plane and current section */
-const links=$$('.nav a'),spots=links.map(a=>$(a.getAttribute('href')));
-const lp=$('#lp'),dart=$('#dart'),foot=$('#contact'),len=lp.getTotalLength();
-let queued=false;
-function onScroll(){queued=false;
-  const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
-  $('.nav nav').style.setProperty('--p',clamp(y/max,0,1).toFixed(4));
-  let on=0;spots.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.45)on=i});if(y>=max-4)on=links.length-1;
-  links.forEach((a,i)=>a.classList.toggle('on',i===on));
-  const r=foot.getBoundingClientRect(),t=calm?.52:clamp((vh-r.top)/Math.min(r.height,vh)*.86,0,.9);
-  const a=lp.getPointAtLength(t*len),b=lp.getPointAtLength(Math.min(len,t*len+3));
-  dart.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*57.3}) scale(.95)`);
-}
-const ask=()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);onScroll();
+/* A line between two views. Drag anywhere in the picture, or use the arrow keys. */
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function divide(el){const grip=$('.grip',el);let x=50,touched=false,run=0;
+  const set=v=>{x=clamp(v,4,96);el.style.setProperty('--x',x.toFixed(2)+'%');grip.setAttribute('aria-valuenow',Math.round(x));grip.setAttribute('aria-valuetext',`${Math.round(x)}% business, ${100-Math.round(x)}% technical`);el.dispatchEvent(new CustomEvent('divide',{detail:x/100}))};
+  const at=e=>{const r=el.getBoundingClientRect();return(e.clientX-r.left)/r.width*100};
+  el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('a,button'))return;touched=true;run++;el.classList.add('drag');el.setPointerCapture(e.pointerId);if(e.target.closest('.grip')||e.pointerType!=='touch')set(at(e))});
+  el.addEventListener('pointermove',e=>{if(el.classList.contains('drag'))set(at(e))});
+  for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>el.classList.remove('drag'));
+  grip.addEventListener('keydown',e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-100,End:100}[e.key];if(d){e.preventDefault();touched=true;run++;set(x+d)}});
+  /* show once how it moves, then leave it alone */
+  const tour=steps=>{if(calm||touched)return;const me=++run;let i=0,from=steps[0][0],t0=null;set(from);const go=now=>{if(me!==run)return;t0??=now;const [to,ms]=steps[i],k=Math.min(1,(now-t0)/ms);set(from+(to-from)*ease(k));if(k===1){from=to;t0=now;if(++i>=steps.length)return}requestAnimationFrame(go)};requestAnimationFrame(go)};
+  set(50);return{tour,set}}
+const hero=divide($('#top'));hero.tour([[96,1100],[50,1500],[50,2600],[74,1700],[26,2400],[50,1700]]);
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);e.target.tour()}}),{threshold:.5});
+$$('.pic').forEach(p=>{const d=divide(p);p.tour=()=>d.tour([[92,300],[24,1500],[50,1000]]);if(!calm)seen.observe(p)});
 
-/* Skills: [name, kind, employers by column] */
-const jobs=[['2019','UKSW'],['2020','Kotak Inovasi'],['2021','GlobalXtreme'],['2022','INDOESPORTS'],['2022–23','EDI Indonesia'],['2023–24','ACC'],['2025–','Indodana']];
-const skills=[['Networking (taught)',0,[0]],['Laravel and PHP',0,[1,2]],['React',0,[2,3,4]],['Next.js',0,[2,4,5]],['Linux, Apache, Nginx',0,[2]],['C and Arduino',0,[2]],['SEO and WordPress',0,[3]],['Python',0,[5]],['Java Spring Boot',0,[5]],['ArgoCD, SonarQube, Jenkins',0,[5]],
- ['Requirements gathering',1,[4,5,6]],['Testing and bug tracking',1,[2,5,6]],['Specifications and PRDs',1,[5,6]],['Timelines and delivery',1,[5,6]],['R&amp;D',1,[5,6]],['AI chatbot, omnichannel',1,[5]],['Host-to-host integrations',1,[6]],['Funnel and transaction monitoring',1,[6]]];
-const runs=a=>a.reduce((o,c)=>{const l=o[o.length-1];if(l&&l[1]===c-1)l[1]=c;else o.push([c,c]);return o},[]);
-$('#grid').innerHTML=`<div class="row top"><b></b><div class="track">${jobs.map(([y,n])=>`<span><span class="nm">${n}</span><em>${y}</em></span>`).join('')}</div></div>`+
- skills.map(([n,k,c])=>`<div class="row"><div><b>${n}</b><small>${c.map(i=>jobs[i][1]).join(', ')}</small></div><div class="track">${runs(c).map(([a,b])=>`<i class="${k?'p':''}" style="grid-column:${a+1}/${b+2}"></i>`).join('')}</div></div>`).join('');
+/* The two sides of each job slide in and meet in the middle */
+if(!calm){const meet=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;meet.unobserve(e.target);const o={duration:750,easing:'cubic-bezier(.2,.85,.25,1)'};$('.b',e.target).animate([{transform:'translateX(-70px)'},{transform:'none'}],o);$('.t',e.target).animate([{transform:'translateX(70px)'},{transform:'none'}],o)}),{rootMargin:'0px 0px -8% 0px'});$$('.jobsides article,#skills').forEach(r=>meet.observe(r))}
 
-/* Entrances: everything is visible without them */
-if(!calm&&'IntersectionObserver'in window){
-  const enter=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;enter.unobserve(e.target);const el=e.target;
-    if(el.matches('.track i'))el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:800,delay:[...el.parentNode.children].indexOf(el)*140,easing:'cubic-bezier(.2,1.25,.4,1)',fill:'backwards'});
-    else if(el.matches('.works article'))el.animate([{transform:'perspective(1200px) translateY(70px) rotateX(-22deg)'},{transform:'none'}],{duration:850,easing:'cubic-bezier(.2,1.2,.4,1)'});
-    else el.animate([{transform:'translateY(46px)'},{transform:'none'}],{duration:750,easing:'cubic-bezier(.2,1.2,.4,1)'});
-  }),{rootMargin:'0px 0px -4% 0px'});
-  $$('.track i,.works article,.head,.more li,.sheet,.mail').forEach(e=>enter.observe(e));
-}
-
-/* Run each paper scene only while it is on screen */
-const live=new Set();
-const see=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('run',e.isIntersecting);e.isIntersecting?live.add(e.target):live.delete(e.target);if(live.size)wake()}),{threshold:.12});
-$$('[data-live]').forEach(f=>see.observe(f));
-
-/* Checkout: one envelope travels phone, Indodana, bank and back */
-const wires=['w1','w2','w3','w4'].map(i=>$('#'+i)),wl=wires.map(w=>w.getTotalLength()),pk=$('#pk');
-function packet(t){const s=(t%6)/6;const u=clamp((s-.09)/.7,0,.9999)*4,i=u|0,f=u-i,e=f*f*(3-2*f);const p=wires[i].getPointAtLength(e*wl[i]);
-  pk.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.sin(f*6.28)*14}) scale(${s<.09||s>.79?0:1})`)}
-
-/* Ship tracker on the real Java Sea coastline */
-const shipFig=$('#ships'),ssvg=$('svg',shipFig),PX=66,LON=105.9,LAT=-3.8,sx=l=>(l-LON)*PX,sy=l=>(LAT-l)*PX;
-const ringPath=a=>{let x=0,y=0,d='';for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];d+=(i?'L':'M')+sx(110+x/1000).toFixed(1)+' '+sy(-7+y/1000).toFixed(1)}return d+'z'};
-const lay=l=>MAP.land[l].flat().map(ringPath).join('');
-const lanes=[[[106.9,-5.95],[107.9,-5.35],[109.3,-5.7],[110.4,-6.75]],[[112.7,-6.6],[111.6,-5.6],[110,-5],[108,-4.6]],[[110.4,-6.75],[110.9,-5.5],[112.2,-5],[113.2,-4.6]]];
-const boat='<path d="M-19-4h38L11 9h-22z" fill="#fff"/><path d="M-10-4 0-23 10-4z" fill="#ffd2c6"/><path d="M0-23 10-4H0z" fill="#ff8d78"/>';
-ssvg.innerHTML=`<path d="${lay(0)}" transform="translate(6 9)" fill="#0e1f8a" opacity=".5"/><path d="${lay(0)}" fill="#fff"/><path d="${lay(2)}" fill="#ffd2c6"/><path d="${lay(4)}" fill="#ff8d78"/><path d="${lay(6)}" fill="#e02d14"/>`+
- lanes.map((l,i)=>`<path class="ln" d="M${l.map(([a,b],j)=>(j===1?'C':'')+sx(a).toFixed(1)+' '+sy(b).toFixed(1)).join(' ')}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`).join('')+
- lanes.map((l,i)=>`<g class="sh"><circle r="20" fill="none" stroke="#fff" stroke-width="2"/><g>${boat}</g><g><rect x="-62" y="-15" width="124" height="28" rx="3" fill="#0e1547"/><text y="5" text-anchor="middle" class="tx" font-size="14" fill="#fff"></text></g></g>`).join('');
-const lns=$$('.ln',ssvg),lls=lns.map(l=>l.getTotalLength()),shs=$$('.sh',ssvg);
-function ships(t){lns.forEach((l,i)=>{const raw=((t/ (34+i*7))+[.32,.42,.66][i])%2,back=raw>1,k=back?2-raw:raw;const p=l.getPointAtLength(k*lls[i]),q=l.getPointAtLength(clamp(k*lls[i]+(back?-2:2),0,lls[i]));const g=shs[i];
-  g.setAttribute('transform',`translate(${p.x} ${p.y})`);g.children[1].setAttribute('transform',`scale(${q.x<p.x?-1:1} 1) rotate(${Math.sin(t*2+i)*6})`);
-  const r=(t*.7+i*.33)%1;g.children[0].setAttribute('r',8+r*34);g.children[0].setAttribute('opacity',1-r);
-  const side=clamp((330-p.x)/40,-1,1);g.children[2].setAttribute('transform',`translate(${(side*88).toFixed(1)} ${(-30-(1-Math.abs(side))*14).toFixed(1)})`);
-  const lat=LAT-p.y/PX,lon=LON+p.x/PX;$('text',g).textContent=`${Math.abs(lat).toFixed(2)}°S ${lon.toFixed(2)}°E`})}
-
-/* Temperature sensor: simulated, warms while the pointer is on it */
-const tf=$('#temp'),deg=$('#deg'),line=$('#line'),area=$('#area'),tip=$('#tip');let hot=false,temp=27,last=0,buf=Array.from({length:69},(_,i)=>27+Math.sin(i*.31)*.5+Math.sin(i*.9)*.25);
-tf.addEventListener('pointerenter',()=>hot=true);tf.addEventListener('pointerdown',()=>hot=true);for(const e of['pointerleave','pointerup','pointercancel'])tf.addEventListener(e,()=>hot=false);
-function draw(o){const y=v=>300-clamp((v-24)/14,0,1)*142,p=buf.map((v,i)=>`${(304+(i-o)*5).toFixed(1)} ${y(v).toFixed(1)}`).slice(1);line.setAttribute('d','M'+p.join('L'));area.setAttribute('d',`M${p[0].split(' ')[0]} 312L${p.join('L')}L${p[p.length-1].split(' ')[0]} 312z`);const [a,b]=p[p.length-1].split(' ');tip.setAttribute('cx',a);tip.setAttribute('cy',b)}
-function sensor(t){if(t-last>.11){last=t;temp+=((hot?36.4:27)-temp)*(hot?.05:.035)+(Math.random()-.5)*.28;buf.push(temp);buf.shift();deg.textContent=temp.toFixed(1)+' °C'}draw(clamp((t-last)/.11,0,1))}
-packet(1.4);ships(0);draw(0);
-let ticking=false;const run=[[$('#pk').closest('figure'),packet],[shipFig,ships],[tf,sensor]];
-function tick(ms){const t=ms/1000;let any=false;for(const [f,fn] of run)if(live.has(f)){fn(t);any=true}ticking=any;if(any)requestAnimationFrame(tick)}
-function wake(){if(!calm&&!ticking){ticking=true;requestAnimationFrame(tick)}}
+/* Ship tracker: one coastline, drawn twice */
+{const S=57,px=l=>(l-105.1)*S,py=l=>(-3.72-l)*S,[bs,ts]=$$('#p-ship svg').filter(s=>!s.closest('.grip'));
+ const land=l=>MAP.land[l].flat().map(r=>{let x=0,y=0,s='';for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];s+=(i?'L':'M')+px(110+x/1000).toFixed(1)+' '+py(-7+y/1000).toFixed(1)}return s+'Z'}).join('');
+ const coast=land(0),lane='M107 132C190 60 330 70 434 184',port=[[107,132,'Jakarta'],[434,184,'Surabaya']];
+ bs.innerHTML=`<path d="${coast}" fill="#fff"/><path d="${lane}" fill="none" stroke="#0b2a36" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>${port.map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="7" fill="#0b2a36"/><text x="${n==='Jakarta'?x+24:x}" y="${y+30}" text-anchor="middle" font-size="19" font-weight="800" fill="#0b2a36">${n}</text>`).join('')}<g class="ship"><path d="M-20-2h40l-7 13h-26zM-9-14H7v10H-9z" fill="#ff5a45"/></g><text x="80" y="40" font-size="19" font-weight="700" fill="#0b2a36">Arrives in<tspan class="eta" x="80" dy="28" font-size="27" font-weight="900"></tspan></text>`;
+ let grid='';for(let l=106;l<115;l++)grid+=`M${px(l)} 0V340`;for(let l=-4;l>-10;l--)grid+=`M0 ${py(l)}H560`;
+ ts.innerHTML=`<path d="${grid}" stroke="#2b6479" stroke-width="1"/><path d="${coast}" fill="#0b4358" stroke="#cfe6ee" stroke-width="1.6"/><path d="${lane}" fill="none" stroke="#ffd23e" stroke-width="2"/>${port.map(([x,y])=>`<path d="M${x-7} ${y-7}h14v14h-14z" fill="#0b4358" stroke="#cfe6ee" stroke-width="2"/>`).join('')}<g class="ship"><circle r="15" fill="none" stroke="#ffd23e" stroke-width="2"/><circle r="5" fill="#ffd23e"/></g><g font-family="var(--m)" font-size="17" text-anchor="end" fill="#fff"><text x="480" y="40">socket: position</text><text x="480" y="66" class="pos" fill="#ffd23e"></text></g>`;
+ const line=$$('path',bs)[1],L=line.getTotalLength(),ships=$$('#p-ship .ship'),eta=$('.eta',bs),pos=$('.pos',ts);
+ const sail=t=>{const k=t%1,p=line.getPointAtLength(L*k);ships.forEach(s=>s.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`));const min=Math.round((1-k)*1500);eta.textContent=min>=60?`${Math.floor(min/60)} h ${min%60} min`:`${min} min`;pos.textContent=`${(-3.72-p.y/S).toFixed(3)}, ${(105.1+p.x/S).toFixed(3)}`};
+ sail(.42);let on=false;const go=n=>{if(!on)return;sail(.42+n/42000);requestAnimationFrame(go)};if(!calm)new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(go)}else on=v}).observe($('#p-ship'))}
 
 /* Copy and print */
 async function copy(btn,text){const was=btn.dataset.t||(btn.dataset.t=btn.textContent);let ok=false;
@@ -85,6 +44,5 @@ async function copy(btn,text){const was=btn.dataset.t||(btn.dataset.t=btn.textCo
   btn.textContent=ok?'Copied':'Copy blocked, please select the text';setTimeout(()=>btn.textContent=was,2200)}
 $('#copymail').addEventListener('click',e=>copy(e.currentTarget,'reflyfa@gmail.com'));
 $('#copycv').addEventListener('click',e=>copy(e.currentTarget,$('#sheet').innerText.replace(/\n{3,}/g,'\n\n').trim()));
-/* Printing is blocked inside embedded viewers, so the button shows only on a normal website */
-if(self===top){const p=$('#printcv');p.hidden=false;p.addEventListener('click',()=>print())}
+if(self===top){const p=$('#printcv');p.hidden=false;p.addEventListener('click',()=>window.print())}
 }
