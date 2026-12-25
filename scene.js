@@ -85,7 +85,7 @@ function town(){if(world){scene.remove(world);world.traverse(o=>o.geometry?.disp
   const px=tall?.86:1,e=Math.SQRT1_2*PW/2*px;spots=tall?[[-1,PH*px+.3,-1],[-1,PH*px+.3,-1]]:[[-1-e,PH*.72,-1+e],[-1+e,PH*.72,-1-e]];step=-1}
 
 function size(){W=hero.clientWidth;H=hero.clientHeight;const was=tall;tall=W<=760||W/H<.95;const dpr=Math.min(devicePixelRatio||1,2);gl.setPixelRatio(dpr);gl.setSize(W,H,false);for(const p of[wire,faint]){p.uniforms.res.value.set(W*dpr,H*dpr);p.uniforms.w.value=(tall?1.1:1.35)*dpr}if(!world||was!==tall)town();
-  const say=$('.b .say'),title=$('h1'),base=title.offsetTop+title.offsetHeight,top=tall?Math.max(say.offsetTop+say.offsetHeight+64,base+20):base-title.offsetHeight*.1,low=H-(tall?84:34);U=tall?Math.min(W/20,(low-top)/14.2):Math.min(W/46,(low-top)/19.4);cy=tall?low-4.2*U-Math.max(0,(low-top-14.2*U)*.4):low-6.7*U;
+  const say=$('.b .say'),title=$('h1'),base=title.offsetTop+title.offsetHeight,top=tall?Math.max(say.offsetTop+say.offsetHeight+64,base+20):base+6,low=H-(tall?84:34);U=tall?Math.min(W/20,(low-top)/14.2):Math.min(W/46,(low-top)/19.4);cy=tall?low-4.2*U-Math.max(0,(low-top-14.2*U)*.4):low-6.7*U;
   cam.left=-W/2/U;cam.right=W/2/U;cam.top=cy/U;cam.bottom=-(H-cy)/U;cam.updateProjectionMatrix();cam.updateMatrixWorld();place()}
 const v3=new T.Vector3(),at=p=>{v3.set(...p).project(cam);return[(v3.x+1)/2*W,(1-v3.y)/2*H]};
 function place(){const say=$('.b .say'),under=say.offsetTop+say.offsetHeight+(tall?8:18);hero.style.setProperty('--ky',(at([-1,0,-1])[1]+(tall?30:44)).toFixed(0)+'px');tags.forEach(({p,el},i)=>{const [x,y]=at(spots[i]),w=el.offsetWidth,k=el.offsetHeight,l=tall?W/2+(i?12:-12-w):x+(i?14:-14-w);p.style.transform=`translate(${clamp(l,8,W-w-8).toFixed(1)}px,${Math.max(tall?y-k-20:y,under).toFixed(1)}px)`})}
