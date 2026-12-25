@@ -36,19 +36,19 @@ const crane=(s,x0,x1,top,foot,tx,drop,legs)=>{for(const x of legs||[x0+22,x1-30]
 const stack=(s,x,y,q)=>q.forEach((c,i)=>s.d(YARD[c],x,y-11*(i+1)+i));const YARD=['coral','sun','leaf','blue','white','teal'].map(k=>A.box(26,11,k));
 
 /* ---------- 1. the port ---------- */
-{const HUES=['sun','leaf','blue','white'],LET=[...'LEIA'].map((l,i)=>A.big(l,HUES[i]));let town=null,hop=-9,toot=-9,t0=null;
+{const INTRO=$('.hero .intro'),HUES=['sun','leaf','blue','white'],LET=[...'LEIA'].map((l,i)=>A.big(l,HUES[i]));let town=null,hop=-9,toot=-9,t0=null;
 const s=stage($('#port'),s=>{const {W,H}=s;t0??=s.t;const age=calm?99:s.t-t0,wl=Math.round(H*(s.phone?.63:.745)),cx=Math.round(W*(s.phone?.5:.655)),qy=wl-13;
   s.sky(0,wl);const sx=s.phone?W*.82:W*.5,sy=s.phone?H*.31:24;for(let j=-11;j<=11;j++){const w=Math.floor(Math.sqrt(121-j*j));s.r(j<-3?'white':'lsun',sx-w,sy+j,w*2,1)}
   drift(s,s.phone?4:6,s.phone?H*.24:4,s.phone?50:44,0);
-  const pl=mod(s.t*26+120,W+520)-150;s.d(PLN,pl,s.phone?H*.27:20+Math.sin(s.t)*2);
+  const pl=mod(s.t*26+W*.3,W+420)-150;if(!s.phone){s.w.globalAlpha=clamp((pl-W*.34)/(W*.1));s.d(PLN,pl,20+Math.sin(s.t)*2);s.w.globalAlpha=1}
   s.d(town.day,0,qy-town.day.height);
   /* quay */s.r('sh2',0,qy,W,wl-qy);s.r('sh',0,qy,W,3);s.r('steel',0,wl-3,W,3);for(let x=5;x<W;x+=22)s.r('ink',x,wl-6,5,6);
-  const lift=[];let tx=cx+88,drop=wl-96;const base=age-1,slot=i=>cx-41+i*28+.5;
+  const ct=Math.max(wl-(s.phone?108:122),s.phone?Math.ceil((INTRO.offsetTop+INTRO.offsetHeight)/s.S)+4:0),hi=Math.max(wl-92,ct+14);const lift=[];let tx=cx+88,drop=hi-4;const base=age-1,slot=i=>cx-41+i*28+.5;
   const bob=Math.round(Math.sin(s.t*1.1)*1.2);let dip=0;const land=[0,0,0,0];
-  for(let i=0;i<4;i++){const a=base-i*1.25;land[i]=a>=.72;if(a>=.72&&a<1.05)dip=Math.round(Math.sin((a-.72)/.33*Math.PI)*2);if(a>=0&&a<1.25){const k=smooth(0,.4,a);tx=mix(cx+88,slot(i),a<.85?k:1-smooth(.85,1.25,a));const top=wl-92,low=wl-52-21-11+35;drop=a<.4?top:a<.72?mix(top,low,smooth(.4,.72,a)):mix(low,top,smooth(.76,1,a));if(a<.72)lift.push([i,tx,drop])}}
+  for(let i=0;i<4;i++){const a=base-i*1.25;land[i]=a>=.72;if(a>=.72&&a<1.05)dip=Math.round(Math.sin((a-.72)/.33*Math.PI)*2);if(a>=0&&a<1.25){const k=smooth(0,.4,a);tx=mix(cx+88,slot(i),a<.85?k:1-smooth(.85,1.25,a));const top=hi,low=wl-52-21-11+35;drop=a<.4?top:a<.72?mix(top,low,smooth(.4,.72,a)):mix(low,top,smooth(.76,1,a));if(a<.72)lift.push([i,tx,drop])}}
   for(const [x,q] of s.phone?[]:[[cx-168,[0,3,1]],[cx-196,[2,1]],[cx-225,[4,0,5,2]],[cx-253,[3,2]],[8,[1,5,0]],[36,[2,3]]])stack(s,x,qy+1,q);
   const tk=mod(s.t*22,W+260)-100;s.d(A.truck,tk,qy-29);s.d(YARD[2],tk+18,qy-17);for(const o of[8,74])s.d(A.wheel[Math.floor(tk/3)&1],tk+o,qy-7);
-  crane(s,cx-104,cx+104,wl-(s.phone?108:122),qy,tx,drop);
+  if(wl-ct>70)crane(s,cx-104,cx+104,ct,qy,tx,drop);
   const y=wl-52+bob+dip,x=cx-91;smoke(s,x+15,y-2);s.d(A.ship,x,y);for(let i=0;i<4;i++)s.d(YARD[[3,0,1,2][i]],slot(i)-13,y+25);
   for(let i=0;i<4;i++)if(land[i]){const q=(s.t-hop-i*.12)/.5,j=q>0&&q<1?Math.sin(q*Math.PI)*16:0;s.d(LET[i],slot(i)-13.5,y+4-j)}
   for(const [i,tx2,dr] of lift)s.d(LET[i],tx2-13.5,dr);for(let i=0;i<4;i++)puff(s,slot(i),y+24,(base-i*1.25-.72)/.4);
