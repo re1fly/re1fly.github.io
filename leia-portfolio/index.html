@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leia Pataporn Berlin, freight forwarder</title>
+<meta name="description" content="Leia Pataporn Berlin, freight forwarder in Bangkok, Thailand. A pixel art portfolio and CV.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2323234b' d='M0 1h16v14H0z'/%3E%3Cpath fill='%23d99a5b' d='M1 2h14v12H1z'/%3E%3Cpath fill='%23f3c583' d='M1 2h14v2H1zM1 12h14v2H1z'/%3E%3Cpath fill='%23f2545b' d='M5 5h2v1h2V5h2v3h-1v1H9v1H7V9H6V8H5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Jersey+20&family=Kanit:wght@600&family=Rubik:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top"><span data-art="crate"></span>Leia</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+
+<main>
+<header class="hero" id="top">
+  <canvas id="port" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1>Leia Pataporn Berlin</h1>
+    <p class="role">Freight forwarder in Bangkok</p>
+    <p class="go"><a class="btn hot" href="#contact">Contact me</a><a class="btn" href="#cv">Read the CV</a></p>
+  </div>
+  <div class="px talk" id="talk">
+    <canvas id="me" width="26" height="27" aria-hidden="true"></canvas>
+    <div class="lines"><p><span class="th" lang="th">สวัสดี!</span> Hello, I'm Leia. I help cargo get where it needs to go.</p><p>I studied logistics and supply chain management at Bangkok University, and trained at Pioneer Air Cargo.</p><p>Scroll down and follow one crate by sea, air and road. I'll show you what I did along the way.</p></div>
+    <button class="btn small" id="more" type="button" hidden>Next</button>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="head sun"><h2>How a shipment gets to Bangkok</h2><p><b>Sale Inbound and Freight Forwarder Intern</b><br>Pioneer Air Cargo Co., Ltd., Bangkok<br>August to November 2024</p></div>
+  <div class="trip" id="trip">
+    <div class="stage"><canvas id="world" aria-hidden="true"></canvas>
+      <ol class="route" id="route"><li><a href="#sea">Sea</a></li><li><a href="#air">Air</a></li><li><a href="#customs">Customs</a></li><li><a href="#road">Road</a></li><li><a href="#client">Client</a></li></ol></div>
+    <ol class="cards">
+      <li id="sea"><div class="px card"><h3>Sea freight</h3><p>I trained on full and shared containers (FCL and LCL), Incoterms, and CBM, the <span class="nb">cubic-metre</span> maths behind every booking.</p></div></li>
+      <li id="air"><div class="px card"><h3>Air freight</h3><p>I compared costs for import shipments so each one took a cost-effective route, and supported coordination by land, air and sea.</p></div></li>
+      <li id="customs"><div class="px card"><h3>Customs and tax</h3><p>I helped prepare import tax calculations and kept the shipping documents correct and up to date.</p><div class="papers"><span data-art="doc HBL coral"></span><span data-art="doc MBL blue"></span><span data-art="doc INV leaf"></span><span data-art="doc PL dsun"></span></div></div></li>
+      <li id="road"><div class="px card"><h3>On the road</h3><p>I prepared pending shipment reports, so we could track where every cargo was.</p></div></li>
+      <li id="client"><div class="px card"><h3>Delivered</h3><p>I compiled cost summary reports and sent the shipping documents to clients. My work made cost analysis and paperwork more efficient and reduced errors in shipment handling.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="game" id="game">
+  <div class="yard"><canvas id="pack" role="img" aria-label="A 20-foot container seen from the side, with cargo hanging from a crane"></canvas></div>
+  <div class="side">
+    <h2>Pack a container</h2>
+    <p>Cargo space is counted in CBM: length × width × height, in metres. Drop the cargo and see how much of a <span class="nb">20-foot</span> container you can fill.</p>
+    <div class="px meter"><p><b id="sum">0</b> of 33.1 CBM</p><div id="bar"></div><p id="next" class="mono"></p></div>
+    <p class="go"><button class="btn hot" id="drop" type="button">Drop cargo</button><button class="btn" id="again" type="button">Start again</button></p>
+    <p id="tip" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="head"><h2>What I bring</h2><p>Three kinds of cargo: the documents I worked with, what I studied, and how I work.</p></div>
+  <h3 class="sub">Shipping documents</h3>
+  <ul class="docs"><li class="px"><span data-art="doc HBL coral"></span><div><b>House Bill of Lading</b><p>From the forwarder to the client</p></div></li><li class="px"><span data-art="doc MBL blue"></span><div><b>Master Bill of Lading</b><p>From the carrier to the forwarder</p></div></li><li class="px"><span data-art="doc INV leaf"></span><div><b>Invoice</b><p>What the goods are worth</p></div></li><li class="px"><span data-art="doc PL dsun"></span><div><b>Packing List</b><p>What is inside each box</p></div></li></ul>
+  <h3 class="sub">Coursework</h3>
+  <ul class="bag"><li class="px"><span data-art="icon trade"></span><b>Export-Import Management</b></li><li class="px"><span data-art="icon chain"></span><b>Logistics and Supply Chain Management</b></li><li class="px"><span data-art="icon plan"></span><b>Logistics and Supply Chain Strategy</b></li><li class="px"><span data-art="icon law"></span><b>Business Law</b></li><li class="px"><span data-art="icon gear"></span><b>Production and Operations Management</b></li><li class="px"><span data-art="icon stock"></span><b>Inventory and Warehouse Management</b></li><li class="px"><span data-art="icon buy"></span><b>Procurement Management</b></li><li class="px"><span data-art="icon road"></span><b>Transportation and Distribution Management</b></li></ul>
+  <h3 class="sub">How I work</h3>
+  <ul class="how"><li><b>Two languages</b><p>I explain things clearly in Thai and English.</p></li><li><b>Team work</b><p>I work well with colleagues when things move fast.</p></li><li><b>Detail</b><p>I look for solutions, plan ahead and check the details.</p></li><li><b>Deadlines</b><p>I set priorities and deliver on time, even under pressure.</p></li><li><b>Integrity</b><p>I keep high ethical standards in everything I do.</p></li></ul>
+</section>
+
+<section id="project">
+  <div class="shelf"><canvas id="store" aria-hidden="true"></canvas></div>
+  <div class="side"><h2>CJ More: logistics in <span class="nb">real-world</span> business</h2>
+    <p>A project on the retailer CJ More. I analysed its logistics and worked on strategies to raise sales and lower costs, with a focus on the supply chain.</p>
+    <p>It gave me hands-on practice in supply chain management, data analysis and cost reduction.</p></div>
+</section>
+
+<section id="cv">
+  <div class="head"><h2>Curriculum vitae</h2><p class="go"><button class="btn hot" id="copycv" type="button">Copy CV as text</button><button class="btn" id="printcv" type="button" hidden>Save as PDF</button></p></div>
+  <div class="sheet" id="sheet">
+    <header><h3>Leia Pataporn Berlin</h3><p>Freight Forwarder</p><p>Bangkok, Thailand. <a href="mailto:leiapatapornb@gmail.com">leiapatapornb@gmail.com</a></p></header>
+    <div class="jobs">
+      <h4>Experience</h4>
+      <article><h5>Sale Inbound &amp; Freight Forwarder Intern, Pioneer Air Cargo Co., Ltd.</h5><p class="meta">August to November 2024, Phra Khanong, Khlong Toei, Bangkok</p>
+        <ul><li>Gained hands-on training in Incoterms, FCL/LCL shipments and CBM (cubic meter) calculations.</li><li>Managed and updated key shipping documents such as HBL, MBL, Invoice and Packing List (PL).</li><li>Prepared and updated pending shipment reports to track cargo movements.</li><li>Conducted cost comparisons for import shipments to ensure cost-effective logistics solutions.</li><li>Learned and supported the shipment coordination process, including land, air and sea logistics.</li><li>Assisted in the preparation of import tax calculations and ensured proper documentation for tax compliance.</li><li>Compiled cost summary reports for imports and managed the distribution of shipping documents to clients.</li></ul>
+        <p class="key">Key achievements</p>
+        <ul><li>Improved the efficiency of cost analysis and documentation processing, reducing errors in shipment handling.</li><li>Developed strong knowledge of international trade, import cost structures and logistics operations.</li><li>Gained experience in shipment coordination, customs documentation and client communication.</li></ul></article>
+      <h4>Project</h4>
+      <article><h5>CJ More: Logistics in Real-World Business</h5>
+        <ul><li>Analyzed and optimized logistics strategies to increase sales and reduce costs for CJ More, focusing on supply chain improvements.</li><li>Gained hands-on experience in supply chain management, data analysis and cost-reduction initiatives.</li></ul></article>
+      <h4>Skills</h4>
+      <article><ul><li>Ability to communicate information clearly and effectively in both Thai and English.</li><li>Ability to work effectively in a fast-paced team environment, collaborating with colleagues to achieve common goals.</li><li>Solution and detail-oriented with a proactive and analytical mindset.</li><li>Strong time management skills, able to prioritize tasks and meet deadlines in a high-pressure environment.</li><li>Committed to maintaining high ethical standards and integrity in all professional activities.</li></ul></article>
+    </div>
+    <aside>
+      <h4>Education</h4>
+      <h5>Bachelor of Business Administration, Logistics and Supply Chain Management</h5><p>Bangkok University, Pathumthani, Thailand</p><p class="meta">Expected graduation: May 2025</p><p>GPA 3.25, second class honors</p>
+      <h4>Relevant coursework</h4>
+      <ul><li>Export-Import Management</li><li>Logistics and Supply Chain Management</li><li>Logistics and Supply Chain Strategy</li><li>Business Law</li><li>Production and Operations Management</li><li>Inventory and Warehouse Management</li><li>Procurement Management</li><li>Transportation and Distribution Management</li></ul>
+      <h4>Languages</h4><p>Thai and English</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <canvas id="night" aria-hidden="true"></canvas>
+  <div class="intro"><h2>Get in touch</h2><p class="mail"><a href="mailto:leiapatapornb@gmail.com">leiapatapornb@gmail.com</a></p>
+  <p class="go"><button class="btn hot" id="copymail" type="button">Copy email address</button><button class="btn" id="lift" type="button">Release lanterns</button></p><p class="where">Bangkok, Thailand</p></div>
+</footer>
+
+<script src="art.js"></script>
+<script src="ui.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>

@@ -13,6 +13,7 @@ One online checkout, drawn twice: the business view on the left, the technical v
 | `map-data.js` | Coastline shapes for the ship map |
 | `vendor/three.min.js` | three.js r160 |
 | `second-portfolio/` | The first version of the site, a 3D papercraft map of Java and Bali: https://re1fly.github.io/second-portfolio/ |
+| `leia-portfolio/` | A pixel art portfolio for Leia Pataporn Berlin, hosted here for now: https://re1fly.github.io/leia-portfolio/ |
 
 To run it locally, serve the folder and open http://localhost:8000:
 
