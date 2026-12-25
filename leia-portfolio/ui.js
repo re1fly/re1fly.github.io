@@ -14,5 +14,5 @@ const later=()=>{if(!queued){queued=true;requestAnimationFrame(mark)}};addEventL
 
 async function copy(btn,text){const was=btn.dataset.t||(btn.dataset.t=btn.textContent);let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove()}btn.textContent=ok?'Copied':'Please select the text';setTimeout(()=>btn.textContent=was,2200)}
 $('#copymail').addEventListener('click',e=>copy(e.currentTarget,'leiapatapornb@gmail.com'));$('#copycv').addEventListener('click',e=>copy(e.currentTarget,$('#sheet').innerText.replace(/\n{3,}/g,'\n\n').trim()));
-if(self===top){const p=$('#printcv');p.hidden=false;p.addEventListener('click',()=>window.print())}
+if(self===top){$('#save').hidden=false;$('#printcv').addEventListener('click',()=>window.print())}
 }

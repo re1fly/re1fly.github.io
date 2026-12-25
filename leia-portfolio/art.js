@@ -107,5 +107,6 @@ const icon=f=>spr(16,16,f),I={
  stock:icon(r=>{r('ink',0,0,2,16);r('ink',14,0,2,16);r('steel',0,7,16,1);r('steel',0,14,16,1);r('coral',3,2,5,5);r('dcoral',5,2,1,5);r('sun',9,4,4,3);r('leaf',3,10,4,4);r('blue',8,9,5,5);r('dblue',10,9,1,5)}),
  buy:icon(r=>{r('ink',0,1,3,1);r('ink',2,1,1,9);r('ink',3,3,12,7);r('sun',4,4,10,5);r('dsun',7,4,1,5);r('dsun',10,4,1,5);r('ink',3,10,11,1);r('ink',4,12,3,3);r('ink',11,12,3,3);r('steel',5,13);r('steel',12,13);r('coral',6,0,4,3);r('leaf',10,1,3,2)}),
  road:icon(r=>{r('ink',0,3,10,9);r('white',1,4,8,7);r('coral',3,6,4,3);r('ink',10,5,6,7);r('coral',10,6,5,5);r('glass',12,6,3,3);r('ink',2,11,4,4);r('steel',3,12,2,2);r('ink',10,11,4,4);r('steel',11,12,2,2)})};
+const tray=spr(26,11,r=>{r('ink',0,0,26,11);r('sun',1,3,24,7);r('lsun',1,3,24,1);r('dsun',1,9,24,1);r('ink',8,3,10,3);r('dsteel',9,3,8,2)});
 const doc=(t,k)=>spr(20,24,r=>{r('ink',0,0,20,24);r('white',1,1,18,22);r(k,1,1,18,8);word(r,t,Math.floor((20-wide(t))/2),3,'white');for(let i=0;i<4;i++)r('sh2',3,11+i*3,i%2?9:14,1);r('coral',13,18,4,4)});
-return{cv,spr,map,flip,rnd,word,wide,box,big,crate,ship,plane,wing,truck,wheel,tuk,train,leia,wave,clip,guy,officer,face,blink,cloud,palm,tree,pole,cart,city,FAR,shops,karst,fish,whale,gull,lantern,balloon,shopfront,boat,cargo,goods,I,doc}})();
+return{cv,spr,map,flip,rnd,word,wide,box,big,crate,ship,plane,wing,truck,wheel,tuk,train,leia,wave,clip,guy,officer,face,blink,cloud,palm,tree,pole,cart,city,FAR,shops,karst,fish,whale,gull,lantern,balloon,shopfront,boat,cargo,goods,I,tray,doc}})();

@@ -38,6 +38,17 @@ h1{font-size:clamp(60px,min(8.6vw,15svh),140px);line-height:.72}.role{font:400 c
 .docs,.bag,.how{padding:0 var(--g);display:grid;gap:16px}.docs{grid-template-columns:repeat(4,minmax(0,1fr))}.docs li{padding:20px;display:flex;gap:16px;align-items:center;--z:2.5;--c:#ffe79a}.docs b,.bag b,.how b{font:400 25px/1.02 var(--d)}.docs p{font-size:16px;line-height:1.35;margin-top:4px}
 .bag{grid-template-columns:repeat(4,minmax(0,1fr))}.bag li{padding:20px;display:grid;gap:14px;align-content:start;--z:4;transition:transform .15s steps(3)}.bag li:nth-child(4n+1){--c:#ffb3a7}.bag li:nth-child(4n+2){--c:#a9e0cf}.bag li:nth-child(4n+3){--c:#a9c6f2}.bag li:nth-child(4n){--c:#ffe0a3}.bag li:hover,.docs li:hover{transform:translateY(-8px)}
 .how{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding-bottom:clamp(56px,7vw,96px)}.how li{border-top:8px solid var(--coral);padding-top:14px}.how li:nth-child(2){border-color:var(--sun)}.how li:nth-child(3){border-color:var(--leaf)}.how li:nth-child(4){border-color:var(--blue)}.how li:nth-child(5){border-color:#ff9fb0}.how b{font-size:31px}.how p{margin-top:6px}
+.head .go{align-items:center;gap:16px 20px}
+/* the save button: a paper drops into the tray, a glint runs across, and it hops now and then */
+.save{position:relative;display:inline-flex}.save .btn{min-height:84px;padding:0 32px 8px 22px;gap:16px;font-size:clamp(32px,3vw,42px);animation:hop 4s infinite}.save .btn:hover{animation-play-state:paused}
+.save .btn::after{content:"";position:absolute;inset:4px;z-index:-1;clip-path:var(--cut);background:linear-gradient(100deg,transparent 44%,#ffffff80 44% 49%,transparent 49% 51%,#ffffff55 51% 53%,transparent 53%) no-repeat 120% 0/300% 100%;animation:glint 4s steps(26) infinite}
+.drop{position:relative;width:52px;height:62px;overflow:hidden;--z:2}.paper,.tray{position:absolute;left:0;bottom:0}.paper{left:6px;bottom:8px;animation:fall 2s steps(10) infinite}.paper canvas{animation:sink 2s steps(10) infinite}
+.save::before,.save::after{content:"";position:absolute;z-index:1;width:4px;height:4px;color:var(--sun);background:currentColor;box-shadow:0 -4px,0 -8px,0 4px,0 8px,-4px 0,-8px 0,4px 0,8px 0;animation:spark 2s steps(1) infinite}.save::before{right:-6px;top:-4px}.save::after{left:-4px;bottom:6px;color:var(--blue);animation-delay:-1s}
+@keyframes hop{0%,80%,100%{transform:none}83%{transform:translateY(-8px)}87%{transform:translateY(-12px)}91%{transform:none}94%{transform:translateY(-4px)}97%{transform:none}}
+@keyframes glint{0%,30%{background-position:120% 0}75%,100%{background-position:-20% 0}}
+@keyframes fall{0%{transform:translateY(-62px)}40%,70%{transform:none}100%{transform:translateY(37px)}}
+@keyframes sink{0%,70%{clip-path:inset(0)}100%{clip-path:inset(0 0 37px 0)}}
+@keyframes spark{0%,100%{transform:scale(1);opacity:1}35%{transform:scale(.5)}50%{opacity:0}75%{opacity:1;transform:scale(.5)}}
 
 #project{background:#9bdc73;color:var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(48px,7vw,96px) var(--g)}.shelf{height:clamp(270px,30vw,420px);overflow:hidden;border:6px solid var(--ink);position:relative}#project h2{font-size:clamp(46px,5vw,72px)}#project .side p{margin-top:16px;font-size:18px;max-width:50ch}
 
@@ -54,6 +65,6 @@ h1{font-size:clamp(60px,min(8.6vw,15svh),140px);line-height:.72}.role{font:400 c
  .cards>li{align-items:end;padding:0 12px 84px}.cards>li:first-child{align-items:end;min-height:150svh;padding-top:0}.cards>li:last-child{min-height:130svh;padding-bottom:34svh}.card{width:100%;padding:20px 22px}.card h3{font-size:36px}.card p{font-size:16px}.papers{--z:2;margin-top:12px}
  .route{left:12px;right:12px;bottom:12px;justify-content:space-between;font-size:20px;padding:6px}.route a{padding:0 9px}
  .game,#project{grid-template-columns:1fr;padding-inline:14px}.game .side,#project .side{padding:0 4px}.yard{height:310px}.sheet{grid-template-columns:1fr}.head{padding-inline:18px}#contact{min-height:640px}}
-@media(max-width:520px){.docs,.how{grid-template-columns:1fr}.bag li{padding:16px;--z:3}.bag b{font-size:22px}.docs li{padding:14px 16px}.how{gap:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:520px){.save,.save .btn{width:100%}.save .btn{padding:0 14px 8px}.docs,.how{grid-template-columns:1fr}.bag li{padding:16px;--z:3}.bag b{font-size:22px}.docs li{padding:14px 16px}.how{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav,.hero,#experience,#game,#skills,#project,#contact,#cv .head{display:none!important}:root{color-scheme:light!important}html,body{background:#fff!important;color:#000}.sheet{margin:0;padding:0;border:0;font-size:10pt;line-height:1.4;gap:12px 28px;grid-template-columns:minmax(0,1fr) 175px}.sheet header h3{font-size:30pt}.sheet header p:first-of-type{font-size:12pt}.sheet h4{font-size:17pt;margin-bottom:5px}.sheet h5{font-size:10.5pt}.sheet li{margin-top:2px;padding-left:16px}.sheet li::before{width:6px;height:6px}.sheet article{margin-bottom:12px}.sheet .key{margin-top:7px}.meta{font-size:9pt}aside h4:not(:first-child){margin-top:14px}@page{margin:14mm}}
